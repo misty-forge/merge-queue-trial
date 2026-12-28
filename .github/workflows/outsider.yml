@@ -1,0 +1,23 @@
+name: Outsider
+"on":
+  workflow_dispatch:
+    inputs:
+      branch:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  push:
+    if: github.repository == 'misty-forge/merge-queue-trial'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.branch }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "A line that nobody has reviewed." >> README.md
+          git commit -am "docs: add a line that nobody has reviewed" -m "Refs: none"
+          git push
