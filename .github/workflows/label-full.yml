@@ -1,0 +1,29 @@
+name: Label full
+on:
+  pull_request:
+    branches: [trial/label-base]
+    types: [labeled, unlabeled]
+permissions: {}
+jobs:
+  test:
+    name: Test
+    if: &queued github.event.action == 'labeled' && github.event.label.name == 'queue: checks'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/label-test.yml
+  coverage:
+    name: Coverage
+    if: *queued
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/label-coverage.yml
+  codeql:
+    name: CodeQL
+    if: *queued
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      security-events: write
+    uses: ./.github/workflows/label-codeql.yml

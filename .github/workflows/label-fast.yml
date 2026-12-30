@@ -1,0 +1,12 @@
+name: Label fast
+on:
+  pull_request:
+    branches: [trial/label-base]
+permissions:
+  contents: read
+jobs:
+  other:
+    name: Test / Other
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo fast
