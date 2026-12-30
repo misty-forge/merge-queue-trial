@@ -1,7 +1,7 @@
 name: Label fast
 on:
   pull_request:
-    branches: [trial/label-base]
+    branches: [trial/turn-base]
 permissions:
   contents: read
 jobs:

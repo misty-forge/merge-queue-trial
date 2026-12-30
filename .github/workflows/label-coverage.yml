@@ -2,7 +2,7 @@ name: Label coverage
 on:
   workflow_call:
   push:
-    branches: [trial/label-base]
+    branches: [trial/turn-base]
 permissions:
   contents: read
 jobs:

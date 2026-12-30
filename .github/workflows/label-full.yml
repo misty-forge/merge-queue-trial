@@ -1,14 +1,13 @@
 name: Label full
 on:
   pull_request:
-    branches: [trial/label-base]
-    types: [labeled, unlabeled]
+    branches: [trial/turn-base]
 permissions: {}
 jobs:
   test:
     name: Test
     if: &queued >-
-      github.event.action == 'labeled' && github.event.label.name == 'queue: checks'
+      github.run_attempt > 1
     permissions:
       contents: read
     uses: ./.github/workflows/label-test.yml
